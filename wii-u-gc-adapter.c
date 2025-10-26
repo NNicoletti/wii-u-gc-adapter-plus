@@ -65,8 +65,8 @@ enum ProductId {
 #define MAX_FF_EVENTS 4
 
 enum ButtonCodeIndex {
-   start_button_index = 0,
-   z_button_index = 1,
+   z_button_index = 0,
+   start_button_index = 1,
    r_button_index = 2,
    l_button_index = 3,
    a_button_index = 8,
@@ -99,17 +99,17 @@ const int BUTTON_XBOX_VALUES[16] = {
 };
 const int BUTTON_LITERAL_VALUES[16] = {
    BTN_START,
-   BTN_THUMBL,
+   BTN_TL,
    BTN_TR2,
    BTN_TL2,
    -1,
    -1,
    -1,
    -1,
-   BTN_A,
-   BTN_B,
-   BTN_X,
-   BTN_Y,
+   BTN_EAST,
+   BTN_SOUTH,
+   BTN_WEST,
+   BTN_NORTH,
    BTN_DPAD_LEFT,
    BTN_DPAD_RIGHT,
    BTN_DPAD_DOWN,
@@ -553,7 +553,7 @@ static int get_axis_index(const char axis_string[])
          {
             case 'x': return thumbl_x_index;
             case 'y': return thumbl_y_index;
-            case 'z':
+            case 'z': 
             default: return trigger_l_index;
          }
       case 'r':
@@ -680,8 +680,9 @@ static bool uinput_create(int i, struct ports *port, unsigned char type)
    for (int j=0; j < length; j++)
    {
       int button_code = button_code_values[j];
-      if (button_code != -1)
+      if (button_code != -1) {
          ioctl(port->uinput, UI_SET_KEYBIT, button_code);
+      }
    }
 
    if (uses_trigger_left == trigger_binary)
@@ -871,7 +872,6 @@ static void add_button_event(struct input_event events[], int *events_count, uin
 
    uint16_t single_button_mask = (1 << tested_button_id);
    uint16_t single_button_pressed_mask = button_pressed_mask & single_button_mask;
-
 
    if ((previous_button_state & single_button_mask) != single_button_pressed_mask)
    {

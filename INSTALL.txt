@@ -1,0 +1,4 @@
+Installation steps:
+    1. Move the artifact `gcn-adapter-driver.tgz` onto your Steamdeck.
+        1.1. This can be done using SCP if you know how
+        1.2. Can also be accomplished with 
