@@ -1,4 +1,37 @@
+I highly recommend having a Steamdeck dock that you can connect a USB keyboard and mouse to. This will make your life a lot easier.
+There is a current bug where the Start button registers as a Left Thumb Click. This is next on the list to figure out. The workaround is to use the Steamdeck's start button instead.
+
+Prerequisites:
+    1. Know how to start the Steamdeck in Desktop mode
+        1.1: Hold the power button and click on "Switch to Desktop"
+    2. Set up a password for your Steamdeck user
+        2.1: Start Steamdeck in Desktop mode
+        2.2: Find "Konsole" and open it. This is a terminal for interacting with Steamdeck using a CLI.
+        2.3: Type "whoami" - this should say "deck"
+        2.4: Type "passwd" and click enter. This will have you set a password for your current user "deck"
+        2.5: Follow the prompts and write down your password somewhere so you don't use it. This will be used to elevate your permissions for installing applications on the Steamdeck
+    3. Have a way to transfer files to your Steamdeck
+        3.1: SCP (do not need a USB for, but do need a way to use a CLI from a terminal on your network)
+            a) You can find your Steamdeck's IP address by opening the Steam menu and navigating to Internet on the side nav.
+            b) Click on your WiFi network name and your Steamdeck's IP Address will be on the menu.
+            c) If you have set up your password on your Steamdeck you can transfer files to it using a program like WinSCP (recommend) or through a CLI using
+                    scp [FILE TO TRANSFER] deck@[IP ADDRESS]:/[WHERE YOU WANT TO PUT THE FILE]
+                For example, `scp myfile.txt deck@192.168.4.110:/home/deck/Documents` will transfer the file `myfile.txt` to `/home/deck/Documents` on the Steamdeck
+                WinSCP is preferred because it opens a file navigator and will let you transfer files through a GUI, which is much easier. 
+        3.2: USB (need a Steamdeck dock, but will be much easier)
+            a) Plug in a USB and boot the Steamdeck in Desktop mode
+            b) Click the Windows key and find the Dolphin file viewer and open it up.
+            c) You can now place files anywhere you'd like
+
 Installation steps:
-    1. Move the artifact `gcn-adapter-driver.tgz` onto your Steamdeck.
-        1.1. This can be done using SCP if you know how
-        1.2. Can also be accomplished with 
+    1. Extract the `gcn-adapter-driver-installer.tgz` somewhere on your CPU.
+        1.1: Verify that the directory `gcn-adapter-driver` is there and contains the files: `install-gcn-adapter.sh`, `uninstall.sh`, and `wii-u-gc-adapter`
+        1.2: Verify that at the root level there is an `install.sh`
+    2. Move `install.sh` and the entire `gcn-adapter-driver` directory onto your Steamdeck at `/home/deck/Documents`
+        2.1: You can do this through either of the methods outlined in Prerequisites (3)
+    2. Start your Steamdeck in Desktop mode
+    3. Click the Windows button on your keyboard and find "Konsole". Open it. This is a CLI terminal for interacting with the Steamdeck using a CLI
+    4. Type in `cd /home/deck/Documents` and press Enter
+    5. Type in `./install.sh` and press Enter
+    6. Follow the prompts on the screen. When asked to enter a password enter the password you setup when
+    7. To get back to normal steam UI find the "Return to Gaming Mode" button in Steamdeck Desktop. It might be in the menu or on the Desktop. I'm not sure.

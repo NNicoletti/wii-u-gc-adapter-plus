@@ -23,4 +23,4 @@ echo ""
 echo "Cleaning up files related to ${SERVICE_NAME}"
 sudo rm -rf ${SERVICE_FILE}
 sudo rm -rf /opt/zei/
-sudo rm -rf $(pwd)/uninstaller.sh
+sudo rm -rf $(pwd)/uninstall.sh

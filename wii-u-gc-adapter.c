@@ -65,8 +65,8 @@ enum ProductId {
 #define MAX_FF_EVENTS 4
 
 enum ButtonCodeIndex {
-   z_button_index = 0,
-   start_button_index = 1,
+   start_button_index = 0,
+   z_button_index = 1,
    r_button_index = 2,
    l_button_index = 3,
    a_button_index = 8,
@@ -77,6 +77,25 @@ enum ButtonCodeIndex {
    right_button_index = 13,
    down_button_index = 14,
    up_button_index = 15,
+};
+
+const int BUTTON_LITERAL_VALUES[16] = {
+   BTN_START,         // 1 - LT - not in use
+   BTN_TR,      // 0 - L3
+   BTN_TR2,        // 2 - RT - not in use
+   BTN_TL2,        // 3 - not in use
+   -1,             // 4
+   -1,             // 5
+   -1,             // 6
+   -1,             // 7
+   BTN_EAST,       // 8 - A
+   BTN_SOUTH,      // 9 - B
+   BTN_WEST,       // 10 - X
+   BTN_NORTH,      // 11 - Y
+   BTN_DPAD_LEFT,  // 12
+   BTN_DPAD_RIGHT, // 13
+   BTN_DPAD_DOWN,  // 14
+   BTN_DPAD_UP,    // 15
 };
 
 const int BUTTON_XBOX_VALUES[16] = {
@@ -97,24 +116,7 @@ const int BUTTON_XBOX_VALUES[16] = {
    BTN_DPAD_DOWN,
    BTN_DPAD_UP,
 };
-const int BUTTON_LITERAL_VALUES[16] = {
-   BTN_START,
-   BTN_TL,
-   BTN_TR2,
-   BTN_TL2,
-   -1,
-   -1,
-   -1,
-   -1,
-   BTN_EAST,
-   BTN_SOUTH,
-   BTN_WEST,
-   BTN_NORTH,
-   BTN_DPAD_LEFT,
-   BTN_DPAD_RIGHT,
-   BTN_DPAD_DOWN,
-   BTN_DPAD_UP,
-};
+
 const int REMAPPED_DPAD_DEFAULTS[4] = {
    BTN_TL,
    BTN_TR,

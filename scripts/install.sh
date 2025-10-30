@@ -1,10 +1,14 @@
 #!/bin/bash
 
+INSTALL_DIR="gcn-adapter-driver"
+PWD=$(pwd)
+
 DRIVER_FILE="wii-u-gc-adapter"
 SERVICE_NAME="gcn-steamdeck-driver.service"
 SERVICE_FILE="/etc/systemd/system/${SERVICE_NAME}"
 
 SVC_DIR="/opt/zei/gcn-driver"
+START_SCRIPT="${SVC_DIR}/start-wii-u-gc-adapter.sh"
 DRIVER_PATH="${SVC_DIR}/${DRIVER_FILE}"
 
 echo "Welcome to the Wii U GCN Adapter Driver Installer! This driver was intentionally modified to work with Rivals of Aether 2. 
@@ -42,48 +46,13 @@ else
 fi
 
 echo ""
-echo "Setting up system files..."
+echo "Beginning installation..."
 
-sudo mkdir -p ${SVC_DIR} || exit 1
-sudo mv $(pwd)/${DRIVER_FILE} ${SVC_DIR} || exit 1
+cd ${INSTALL_DIR}
+./install-gcn-adapter.sh ${DRIVER_FILE} ${SERVICE_NAME} ${SERVICE_FILE} ${START_SCRIPT} ${SVC_DIR} || exit 1
+cd -
 
-sudo tee "${SERVICE_FILE}" > /dev/null <<EOF
-[Unit]
-Description=Driver for official Gamecube adapter compatibility for the Steamdeck - forked from krisutofu/wii-u-gc-adapter-plus. See: https://github.com/krisutofu/wii-u-gc-adapter-plus
-
-[Service]
-ExecStart=/bin/bash -c 'modprobe uinput; .${SVC_DIR}/${DRIVER_FILE}'
-TimeoutStartSec=10m
-Restart=on-success
-RemainAfterExit=yes
-
-[Install]
-WantedBy=multi-user.target
-EOF
-
-sudo chown -R deck:deck ${SVC_DIR}
-
-echo "Restarting systemctl daemon..."
-sudo systemctl daemon-reload || exit 1
-
-echo "Daemon restarted. Enabling GCN Adapter service..."
-sudo systemctl enable "${SERVICE_NAME}" || exit 1
-
-echo "Service $SERVICE_NAME installed and enabled."
-echo "Beginning GCN Adapter service..."
-
-sudo systemctl start "${SERVICE_NAME}" || exit 1
-echo "Verifying ${SERVICE_NAME} has started successfully..."
-
-if systemctl is-active --quiet ${SERVICE_NAME}; then
-    echo "${SERVICE_NAME} is enabled and active."
-else
-    echo "${SERVICE_NAME} is inactive. Verify status with \"systemctl status ${SERVICE_NAME}\""
-    exit 1
-fi
-
-echo "GCN Adapter service has started! Have fun!"
 echo ""
 echo "Cleaning up"
 
-sudo rm -rf $(pwd)/{gcn-adapter-driver.tgz,installer.sh}  
+sudo rm -rf $(pwd)/{${INSTALL_DIR},install.sh} 

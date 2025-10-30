@@ -2,3 +2,4 @@ wii-u-gc-adapter
 *.o
 build-push.sh
 **/*.tgz
+artifact/*
