@@ -33,11 +33,11 @@ fi
 
 echo "Setting up system files..."
 
-sudo mkdir -p ${SVC_DIR} || exit 1
-sudo mv ${PWD}/${DRIVER_FILE} ${SVC_DIR} || exit 1
-sudo mv ${PWD}/uninstall.sh ${SVC_DIR} || exit 1
+mkdir -p ${SVC_DIR} || exit 1
+mv ${PWD}/${DRIVER_FILE} ${SVC_DIR} || exit 1
+mv ${PWD}/uninstall.sh ${SVC_DIR} || exit 1
 
-sudo tee "${SERVICE_FILE}" > /dev/null <<EOF
+tee "${SERVICE_FILE}" > /dev/null <<EOF
 [Unit]
 Description=Driver for official Gamecube adapter compatibility for the Steamdeck - forked from krisutofu/wii-u-gc-adapter-plus. See: https://github.com/krisutofu/wii-u-gc-adapter-plus
 
@@ -51,25 +51,25 @@ RemainAfterExit=yes
 WantedBy=multi-user.target
 EOF
 
-sudo tee "${START_SCRIPT}" > /dev/null <<EOF
+tee "${START_SCRIPT}" > /dev/null <<EOF
 modprobe uinput
 .${SVC_DIR}/${DRIVER_FILE} --enable-abxyz
 EOF
 
-sudo chown -R deck:deck ${SVC_DIR}
-sudo chmod 0700 "${START_SCRIPT}"
-sudo chown root:root "${START_SCRIPT}"
+chown -R deck:deck ${SVC_DIR}
+chmod 0700 "${START_SCRIPT}"
+chown root:root "${START_SCRIPT}"
 
 echo "Restarting systemctl daemon..."
-sudo systemctl daemon-reload || exit 1
+systemctl daemon-reload || exit 1
 
 echo "Daemon restarted. Enabling GCN Adapter service..."
-sudo systemctl enable "${SERVICE_NAME}" || exit 1
+systemctl enable "${SERVICE_NAME}" || exit 1
 
 echo "Service $SERVICE_NAME installed and enabled."
 echo "Beginning GCN Adapter service..."
 
-sudo systemctl start "${SERVICE_NAME}" || exit 1
+systemctl start "${SERVICE_NAME}" || exit 1
 echo "Verifying ${SERVICE_NAME} has started successfully..."
 
 if systemctl is-active --quiet ${SERVICE_NAME}; then

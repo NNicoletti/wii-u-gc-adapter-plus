@@ -1,0 +1,48 @@
+pre_install() {
+    echo "Welcome to the Wii U GCN Adapter Driver Installer version $1! This driver was intentionally modified to work with Rivals of Aether 2.
+I am unsure if it will work for any other games, but in my testing with RoA2 it was just fine. 
+
+    Proceed with caution if you want to play any other games with this!
+
+The installation will proceed now."
+
+    echo ""
+    echo "Beginning installation..."
+}
+
+post_install() {
+    echo "Restarting systemctl daemon..."
+    systemctl daemon-reload
+    
+    echo "Daemon restarted. Enabling GCN Adapter service..."
+    systemctl enable gcn-steamdeck-driver.service
+    
+    echo "Service $SERVICE_NAME installed and enabled."
+    echo "Beginning GCN Adapter service..."
+    
+    systemctl start gcn-steamdeck-driver.service
+    echo "Verifying gcn-steamdeck-driver.service has started successfully..."
+    
+    if systemctl is-active --quiet gcn-steamdeck-driver.service; then
+        echo "gcn-steamdeck-driver.service is enabled and active."
+    else
+        echo "gcn-steamdeck-driver.service is inactive. Verify status with \"systemctl status gcn-steamdeck-driver.service\""
+        exit 1
+    fi
+    
+    echo "GCN Adapter service has started! Have fun!"
+}
+
+pre_remove() {
+    echo "Stopping service gcn-steamdeck-driver.service"
+    sudo systemctl stop gcn-steamdeck-driver.service
+    echo ""
+
+    echo "Disabling service gcn-steamdeck-driver.service"
+    sudo systemctl disable gcn-steamdeck-driver.service
+    echo ""
+
+    echo "Reloading the daemon..."
+    sudo systemctl daemon-reload
+    echo "Daemon reloaded"
+}

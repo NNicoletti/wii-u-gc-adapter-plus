@@ -1,0 +1,54 @@
+# This is an example PKGBUILD file. Use this as a start to creating your own,
+# and remove these comments. For more information, see 'man PKGBUILD'.
+# NOTE: Please fill out the license field for your package! If it is unknown,
+# then please put 'unknown'.
+
+Maintainer="Nicholas Nicoletti <nicholasnicoletti@hotmail.com>"
+pkgname=wii-u-gc-adapter
+pkgver=0.5
+pkgrel=1
+epoch=
+pkgdesc="Driver for official Gamecube adapter compatibility for the Steamdeck"
+arch=('x86_64')
+url=""
+license=('MIT')
+groups=()
+depends=(
+	'libusb'
+	'glibc'
+	'systemd-libs'
+)
+makedepends=()
+checkdepends=()
+optdepends=()
+provides=()
+conflicts=()
+replaces=()
+backup=()
+options=()
+install='wii-u-gc-adapter.install'
+changelog=
+source=("$pkgname-$pkgver.tar.gz")
+noextract=()
+sha256sums=("SKIP")
+validpgpkeys=()
+
+build() {
+	cd "$pkgname-$pkgver"
+	make all
+	# chmod +r ${pkgname}
+}
+
+package() {
+	cd "$pkgname-$pkgver"
+
+	# install license
+	install -Dm644 "${srcdir}/${pkgname}-${pkgver}/LICENSE" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+
+	# install main binary
+	sed -i "s/package_name/${pkgname}/g" gcn-steamdeck-driver.service
+	install -Dm700 "${srcdir}/${pkgname}-${pkgver}/${pkgname}" "${pkgdir}/opt/zei/${pkgname}/bin/${pkgname}"
+
+	#install service
+	install -Dm644 "${srcdir}/${pkgname}-${pkgver}/gcn-steamdeck-driver.service" "${pkgdir}/usr/lib/systemd/system/gcn-steamdeck-driver.service"
+}

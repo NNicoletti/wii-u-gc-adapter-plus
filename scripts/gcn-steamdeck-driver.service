@@ -1,0 +1,11 @@
+[Unit]
+Description=Driver for official Gamecube adapter compatibility for the Steamdeck - forked from krisutofu/wii-u-gc-adapter-plus. See: https://github.com/krisutofu/wii-u-gc-adapter-plus
+
+[Service]
+ExecStart=/bin/bash -c 'modprobe uinput; ./opt/zei/package_name/bin/wii-u-gc-adapter;'
+TimeoutStartSec=10m
+Restart=on-success
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target
